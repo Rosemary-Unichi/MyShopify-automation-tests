@@ -31,3 +31,7 @@ Three runs in a row: no failures. 7 passed and 2 skipped.
 - MS-021: the card expiry date was once rejected, possibly because of how it
   was typed. It is now typed slowly, digits only.
 - One run failed with a network (DNS) error.
+## Proof that the tests can fail
+    pytest demo_failures/test_proof.py
+Both tests are expected to FAIL: one catches defect DEF-01 (placeholder
+product description), the other uses a deliberately wrong search word.
