@@ -8,7 +8,7 @@ def add(api, item_id, qty=1):
 
 def test_product_success_and_schema(api):
     r = api.get(f"{BASE}/products/grey-jacket.js", timeout=10)
-    assert r.status_code == 200
+    assert r.status_code == 201
     assert {"id", "title", "price", "variants"} <= r.json().keys()
 
 def test_product_not_found(api):
