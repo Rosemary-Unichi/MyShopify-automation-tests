@@ -1,4 +1,5 @@
 import time
+import os
 import pytest
 import requests
 
@@ -8,7 +9,7 @@ class PoliteSession(requests.Session):
     """Waits before each request and retries if the store says 429."""
     def request(self, *args, **kwargs):
         for attempt in range(3):
-            time.sleep(3)
+            time.sleep(20 if os.getenv("CI") else 3)
             r = super().request(*args, **kwargs)
             if r.status_code != 429:
                 return r

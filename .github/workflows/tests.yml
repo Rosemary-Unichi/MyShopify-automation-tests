@@ -28,6 +28,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: xvfb-run pytest tests/ui -v --html=reports/ui-report.html --self-contained-html
 
+      - name: Create Linux baseline (temporary)
+        if: ${{ !cancelled() }}
+        run: xvfb-run pytest tests/ui/test_visual.py --update-baseline
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: linux-baseline
+          path: myshopify-tests/snapshots/
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
