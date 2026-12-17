@@ -1,0 +1,32 @@
+name: QA tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - run: playwright install --with-deps chromium
+
+      - name: API tests
+        run: pytest tests/api -v --html=reports/api-report.html --self-contained-html
+
+      - name: UI tests
+        if: ${{ !cancelled() }}
+        run: xvfb-run pytest tests/ui -v --html=reports/ui-report.html --self-contained-html
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: test-reports
+          path: reports/
