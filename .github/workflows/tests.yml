@@ -7,6 +7,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: myshopify-tests
     steps:
       - uses: actions/checkout@v5
 
@@ -29,4 +32,4 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: test-reports
-          path: reports/
+          path: myshopify-tests/reports/
